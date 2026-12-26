@@ -191,7 +191,7 @@ const count=k=>counting?hit(k).catch(()=>{const w=waiting();w[k]=Math.min(20,(w[
 const flush=async()=>{if(!counting||!navigator.onLine)return;const w=waiting();store.set("trappe-attente","{}");for(const k in w)for(let i=0;i<w[k];i++)await count(k)};
 addEventListener("online",flush);flush();
 // Classement anonyme : nombre de parties adultes par tranche de résultat, en liasses de 5 000 €.
-const TIERS=[["r250",50,50],["r150",30,49],["r50",10,29],["r5",1,9],["r0",0,0]];
+const TIERS=[["r250",50,50],["r150",30,49],["r50",10,29],["r005",1,9],["r000",0,0]];
 let tiers=null,rang=0;
 const readTiers=()=>Promise.all(TIERS.map(([k])=>fetch(API+"get"+NS+k,{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"}).then(r=>r.status==404?{value:0}:r.ok?r.json():Promise.reject()).then(d=>d.value))).then(v=>{tiers=v;show()}).catch(()=>{});
 const tierOf=n=>TIERS.findIndex(([,lo,hi])=>n>=lo&&n<=hi);
